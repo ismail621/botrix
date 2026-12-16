@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Botrix</title>
+<meta name="claude:search" content="موقع Botrix لتعليم الإلكترونيات والأردوينو والـ UGV للطلاب من سن 9 سنين، مع تنفيذ مشاريع هندسية وطباعة 3D وتصميم وقص خشب. فيه دايرة تفاعلية وفورم بيجهز رسالة الطلب.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* layout: hero with a working circuit, 3 levels on one trace, services, order form */
+:root{--bg:#f3f6f5;--card:#fff;--fg:#10242b;--muted:#4f666d;--line:#cfdcda;--accent:#00707a;--on:#fff;--led:#ffb400;--rail:#d6453d;
+--head:"Baloo Bhaijaan 2",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c171b;--card:#132329;--fg:#e8f1f0;--muted:#9db4b8;--line:#27404a;--accent:#3cc6cc;--on:#06181b;--rail:#f06a60;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c171b;--card:#132329;--fg:#e8f1f0;--muted:#9db4b8;--line:#27404a;--accent:#3cc6cc;--on:#06181b;--rail:#f06a60;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--body);direction:rtl}
+.wrap{max-width:960px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800}h2{font-size:1.8rem;margin-bottom:20px}h3{font-size:1.25rem}
+p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:14px}
+nav b{font:800 1.5rem var(--head);color:var(--accent);margin-inline-end:auto;direction:ltr}
+nav a{color:var(--fg);text-decoration:none}
+section{padding-block:40px;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-block:36px}
+.hero p{color:var(--muted);margin-block:12px 22px;font-size:1.1rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:10px 22px;font:600 1rem var(--body);cursor:pointer;text-decoration:none}
+.circuit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;min-width:0}
+.circuit svg{width:100%;height:auto;max-height:220px}
+.wire{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round}
+#bulb{fill:var(--card);stroke:var(--fg);stroke-width:4}#arm{stroke:var(--rail);stroke-width:6;stroke-linecap:round;transform-origin:110px 40px;transform:rotate(-28deg);transition:transform .25s}
+#rays{stroke:var(--led);stroke-width:5;stroke-linecap:round;opacity:0}
+.lit #bulb{fill:var(--led)}.lit #arm{transform:none}.lit #rays{opacity:1}
+.levels{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.levels li{display:grid;grid-template-columns:52px 1fr;gap:16px;position:relative}
+.levels li:not(:last-child)::after{content:"";position:absolute;top:52px;bottom:-18px;right:24px;width:4px;background:var(--accent)}
+.n{width:52px;height:52px;border-radius:50%;border:4px solid var(--accent);box-sizing:border-box;display:grid;place-items:center;font:800 1.3rem var(--head)}
+.levels div:last-child{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.levels small{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid p{color:var(--muted)}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:400 1rem var(--body);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+#out{white-space:pre-wrap;background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:14px;margin-top:14px}
+footer{padding-block:24px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:680px){.hero,.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#arm{transition:none}}
+</style>
+<div class="wrap" dir="rtl" lang="ar">
+<nav><b>Botrix</b><a href="#levels">المستويات</a><a href="#services">خدماتنا</a><a href="#order">اطلب / احجز</a></nav>
+<header class="hero">
+ <div><h1>من أول لمبة لحد أول روبوت</h1>
+ <p>بنعلّم الطلاب الهندسة بإيديهم من سن 9 سنين، وبننفذ المشاريع الهندسية من الفكرة لحد المجسم.</p>
+ <a class="btn" href="#order">احجز مكانك</a></div>
+ <div class="circuit" id="circuit">
+  <svg viewBox="0 0 300 210" role="img" aria-label="دايرة كهربية: بطارية ومفتاح ولمبة">
+   <path class="wire" d="M40 90V40H110M180 40H240V80M240 140V180H40V120"/>
+   <path class="wire" d="M22 90H58M31 120H49"/>
+   <line id="arm" x1="110" y1="40" x2="180" y2="40"/>
+   <circle id="bulb" cx="240" cy="110" r="30"/>
+   <path id="rays" d="M286 110h10M272 78l8-8M272 142l8 8M208 78l-8-8M208 142l-8 8"/>
+  </svg>
+  <button class="btn" id="sw" type="button" aria-pressed="false">شغّل المفتاح</button>
+ </div>
+</header>
+<section id="levels"><h2>3 مستويات ورا بعض</h2>
+<ol class="levels">
+ <li><span class="n">1</span><div><h3>Electronics</h3><small>أساسيات الإلكترونيات</small><p>البطارية والمقاومة والـ LED والحساسات، وتوصيل دواير على الـ breadboard.</p></div></li>
+ <li><span class="n">2</span><div><h3>Arduino</h3><small>البرمجة والتحكم</small><p>تكتب كود يشغّل اللمبات والمواتير ويقرا الحساسات.</p></div></li>
+ <li><span class="n">3</span><div><h3>UGV</h3><small>المركبات الأرضية غير المأهولة</small><p>تبني عربية روبوت، تتحكم فيها، وتخليها تمشي لوحدها.</p></div></li>
+</ol></section>
+<section id="services"><h2>بننفذلك كمان</h2>
+<div class="grid">
+ <article><h3>مشاريع هندسية</h3><p>لطلاب هندسة وغيرهم، أي مشروع هندسي.</p></article>
+ <article><h3>طباعة 3D</h3><p>ابعت ملف المجسم أو الفكرة واحنا نطبعها.</p></article>
+ <article><h3>تصميم</h3><p>بنرسم التصميم من الأول على حسب المقاسات اللي محتاجها.</p></article>
+ <article><h3>قص خشب وأكريليك</h3><p>قطع على مقاسك لمشروعك أو لأي شغل تاني.</p></article>
+</div></section>
+<section id="order"><h2>اطلب أو احجز</h2>
+<form id="f">
+ <label>الاسم<input id="nm" required maxlength="80"></label>
+ <label>رقم التليفون (لو طالب صغير، رقم ولي الأمر)<input id="ph" type="tel" required maxlength="20"></label>
+ <label>محتاج إيه؟<select id="kind"><option>حجز المستوى 1: Electronics</option><option>حجز المستوى 2: Arduino</option><option>حجز المستوى 3: UGV</option><option>مشروع هندسي</option><option>طباعة 3D</option><option>تصميم</option><option>قص خشب أو أكريليك</option></select></label>
+ <label>التفاصيل<textarea id="det" maxlength="1000" rows="4" placeholder="السن، المقاسات، ميعاد التسليم..."></textarea></label>
+ <button class="btn" type="submit">ابعت الطلب</button>
+</form>
+<div id="res" hidden><div id="out"></div><p id="st" role="status"></p></div>
+</section>
+<footer>Botrix · تابعنا على صفحة الفيسبوك <span id="fb"></span></footer>
+</div>
+<script src="config.js"></script>
+<script>
+// حط لينك صفحتك هنا بين علامتين التنصيص
+const FB_LINK = "";
+const $=id=>document.getElementById(id);
+if(FB_LINK){const a=document.createElement('a');a.href=FB_LINK;a.target='_blank';a.rel='noopener';a.textContent='Botrix';a.style.color='var(--accent)';$('fb').append(a)}
+$('sw').onclick=()=>{const on=$('circuit').classList.toggle('lit');$('sw').textContent=on?'اطفي المفتاح':'شغّل المفتاح';$('sw').setAttribute('aria-pressed',on)};
+$('f').onsubmit=async e=>{e.preventDefault();
+ const d={name:$('nm').value,phone:$('ph').value,kind:$('kind').value,details:$('det').value};
+ const btn=e.submitter;btn.disabled=true;$('res').hidden=false;$('out').hidden=true;$('st').textContent='جاري الإرسال...';
+ try{
+  if(!SUPABASE_URL||!SUPABASE_KEY)throw 0;
+  const r=await fetch(SUPABASE_URL+'/rest/v1/requests',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});
+  if(!r.ok)throw 0;
+  $('st').textContent='طلبك وصل، هنكلمك قريب.';e.target.reset();
+ }catch(_){
+  $('out').hidden=false;$('out').textContent=`أهلاً Botrix\nالاسم: ${d.name}\nالتليفون: ${d.phone}\nالطلب: ${d.kind}\nالتفاصيل: ${d.details}`;
+  $('st').textContent='الطلب ما اتبعتش. انسخ الرسالة دي وابعتها لصفحة Botrix على ماسنجر.';
+ }
+ btn.disabled=false;
+};
+</script>
+</body>
+</html>

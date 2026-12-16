@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Botrix Admin</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#10242b;--line:#cfdcda;--accent:#00707a}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line)}
+button{background:var(--accent);color:#fff;border:0;cursor:pointer}
+form{display:grid;gap:12px;max-width:360px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-block:12px;overflow-wrap:anywhere}
+article.done{opacity:.55}
+article p{margin:0 0 6px;white-space:pre-wrap}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>طلبات Botrix</h1>
+<form id="login">
+ <input id="em" type="email" placeholder="الإيميل" required>
+ <input id="pw" type="password" placeholder="كلمة السر" required>
+ <button>دخول</button>
+</form>
+<p id="msg" role="status"></p>
+<div id="app" hidden>
+ <div class="bar"><button id="reload" type="button">تحديث</button><button id="out" type="button">خروج</button></div>
+ <div id="list"></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let token="",timer;
+const api=async(path,opt={})=>{
+ const r=await fetch(SUPABASE_URL+path,{...opt,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})}});
+ if(!r.ok)throw r.status;
+ return r.status===204?null:r.json();
+};
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+function logout(text=""){token="";clearInterval(timer);$('app').hidden=true;$('login').hidden=false;$('list').replaceChildren();$('msg').textContent=text}
+async function load(){
+ try{
+  const rows=await api('/rest/v1/requests?select=*&order=created_at.desc');
+  $('list').replaceChildren(...rows.map(x=>{
+   const a=el('article','');if(x.done)a.className='done';
+   const b=el('button',x.done?'رجّعه جديد':'تم');
+   b.onclick=async()=>{try{await api('/rest/v1/requests?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({done:!x.done})});load()}catch(e){$('msg').textContent='التعديل ما اتحفظش، حاول تاني.'}};
+   a.append(el('h3',x.kind),el('p',x.name+' · '+x.phone),el('p',x.details||''),el('p',new Date(x.created_at).toLocaleString('ar-EG')),b);
+   return a;
+  }));
+  $('msg').textContent=rows.length?'':'مفيش طلبات لسه.';
+ }catch(e){e===401?logout('الجلسة خلصت، ادخل تاني.'):$('msg').textContent='مش قادر أجيب الطلبات.'}
+}
+$('login').onsubmit=async e=>{e.preventDefault();
+ if(!SUPABASE_URL||!SUPABASE_KEY){$('msg').textContent='لسه ما حطيتش بيانات Supabase في config.js';return}
+ try{
+  const s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value,password:$('pw').value})});
+  token=s.access_token;
+  const me=await api('/rest/v1/admins?select=user_id');
+  if(!me.length){logout('الحساب ده مش أدمن.');return}
+  $('pw').value='';$('login').hidden=true;$('app').hidden=false;load();timer=setInterval(load,30000);
+ }catch(_){logout('ما عرفتش أدخلك. راجع الإيميل وكلمة السر.')}
+};
+$('reload').onclick=load;
+$('out').onclick=()=>logout();
+</script>
+</body>
+</html>
