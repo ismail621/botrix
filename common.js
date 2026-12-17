@@ -9,53 +9,53 @@ async function api(path,opt={}){
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const say=t=>$('msg').textContent=t;
 function logout(text=""){token="";sessionStorage.removeItem('botrix_t');$('app').hidden=true;$('login').hidden=false;say(text)}
-// check() ترجع true لو الحساب مسموح له
+// check() returns true if the account is allowed
 function auth(check,denied,start){
  const enter=async()=>{
   try{ if(!await check()){logout(denied);return} $('login').hidden=true;$('app').hidden=false;say('');start() }
-  catch(e){logout(e.status===401?'الجلسة خلصت، ادخل تاني.':'مش قادر أكمل الدخول. اتأكد إن upgrade.sql اتشغّل.')}
+  catch(e){logout(e.status===401?'Your session ended. Sign in again.':'Sign-in could not finish. Check that upgrade.sql has been run.')}
  };
  $('login').onsubmit=async e=>{e.preventDefault();token="";
   try{const s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value,password:$('pw').value})});
    token=s.access_token;sessionStorage.setItem('botrix_t',token);$('pw').value='';await enter();
-  }catch(_){logout('راجع الإيميل وكلمة السر.')}
+  }catch(_){logout('Check your email and password.')}
  };
  $('out').onclick=()=>logout();
  if(token)enter();
 }
-// قايمة طلبات العملاء (مشتركة بين الأدمن والمدير)
+// Client request list, shared by admin and manager
 function requestsView(box,canDelete){
  let rows=[];
- const q=el('input',{placeholder:'دوّر بالاسم أو الرقم أو النوع',type:'search'});
- const f=el('select',{},el('option',{value:'new',textContent:'الجديدة'}),el('option',{value:'done',textContent:'اللي خلصت'}),el('option',{value:'all',textContent:'الكل'}));
+ const q=el('input',{placeholder:'Search by name, phone or type',type:'search'});
+ const f=el('select',{},el('option',{value:'new',textContent:'New'}),el('option',{value:'done',textContent:'Done'}),el('option',{value:'all',textContent:'All'}));
  const count=el('p'),list=el('div',{className:'stack'});
- const act=async fn=>{try{await fn();await load()}catch(_){say('العملية ما نجحتش، حاول تاني.')}};
+ const act=async fn=>{try{await fn();await load()}catch(_){say('That did not work. Try again.')}};
  const csv=()=>{
   const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-  const data=[['التاريخ','الاسم','التليفون','الطلب','التفاصيل','خلص'],...rows.map(x=>[new Date(x.created_at).toLocaleString('ar-EG'),x.name,x.phone,x.kind,x.details,x.done?'أيوه':'لأ'])];
+  const data=[['Date','Name','Phone','Request','Details','Done'],...rows.map(x=>[new Date(x.created_at).toLocaleString('en-GB'),x.name,x.phone,x.kind,x.details,x.done?'Yes':'No'])];
   const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'})),download:'botrix-requests.csv'});a.click();
  };
  const draw=()=>{
-  count.textContent=`جديد: ${rows.filter(x=>!x.done).length} · خلص: ${rows.filter(x=>x.done).length} · الكل: ${rows.length}`;
+  count.textContent=`New: ${rows.filter(x=>!x.done).length} · Done: ${rows.filter(x=>x.done).length} · All: ${rows.length}`;
   const s=q.value.trim().toLowerCase();
   const shown=rows.filter(x=>(f.value==='all'||x.done===(f.value==='done'))&&(x.name+x.phone+x.kind).toLowerCase().includes(s));
   list.replaceChildren(...shown.map(x=>{
    let n=x.phone.replace(/\D/g,'');if(n.startsWith('0'))n='2'+n;
    const bar=el('div',{className:'row'},
-    el('button',{textContent:x.done?'رجّعه جديد':'تم',onclick:()=>act(()=>api('/rest/v1/requests?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({done:!x.done})}))}),
-    el('a',{className:'btn ghost',href:'tel:'+x.phone.replace(/[^\d+]/g,''),textContent:'اتصال'}),
-    el('a',{className:'btn ghost',href:'https://wa.me/'+n,target:'_blank',rel:'noopener',textContent:'واتساب'}));
-   if(canDelete)bar.append(el('button',{className:'danger',textContent:'امسح',onclick:()=>confirm('تمسح الطلب ده نهائي؟')&&act(()=>api('/rest/v1/requests?id=eq.'+x.id,{method:'DELETE'}))}));
-   return el('article',{className:'card'+(x.done?' done':'')},el('h3',{textContent:x.kind}),el('p',{textContent:x.name+' · '+x.phone}),el('p',{textContent:x.details||''}),el('p',{textContent:new Date(x.created_at).toLocaleString('ar-EG')}),bar);
+    el('button',{textContent:x.done?'Mark as new':'Done',onclick:()=>act(()=>api('/rest/v1/requests?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({done:!x.done})}))}),
+    el('a',{className:'btn ghost',href:'tel:'+x.phone.replace(/[^\d+]/g,''),textContent:'Call'}),
+    el('a',{className:'btn ghost',href:'https://wa.me/'+n,target:'_blank',rel:'noopener',textContent:'WhatsApp'}));
+   if(canDelete)bar.append(el('button',{className:'danger',textContent:'Delete',onclick:()=>confirm('Delete this request for good?')&&act(()=>api('/rest/v1/requests?id=eq.'+x.id,{method:'DELETE'}))}));
+   return el('article',{className:'card'+(x.done?' done':'')},el('h3',{textContent:x.kind}),el('p',{textContent:x.name+' · '+x.phone}),el('p',{textContent:x.details||''}),el('p',{textContent:new Date(x.created_at).toLocaleString('en-GB')}),bar);
   }));
-  if(!shown.length)list.append(el('p',{textContent:'مفيش طلبات هنا.'}));
+  if(!shown.length)list.append(el('p',{textContent:'No requests here.'}));
  };
  async function load(){
   if(!token)return;
   try{rows=await api('/rest/v1/requests?select=*&order=created_at.desc');draw()}
-  catch(e){e.status===401?logout('الجلسة خلصت، ادخل تاني.'):say('مش قادر أجيب الطلبات.')}
+  catch(e){e.status===401?logout('Your session ended. Sign in again.'):say('Could not load requests.')}
  }
  q.oninput=f.onchange=draw;
- box.replaceChildren(el('div',{className:'row'},q,f,el('button',{className:'ghost',textContent:'تحديث',onclick:load}),el('button',{className:'ghost',textContent:'نزّل Excel (CSV)',onclick:csv})),count,list);
+ box.replaceChildren(el('div',{className:'row'},q,f,el('button',{className:'ghost',textContent:'Refresh',onclick:load}),el('button',{className:'ghost',textContent:'Download CSV (Excel)',onclick:csv})),count,list);
  load();setInterval(load,30000);
 }

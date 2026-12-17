@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Botrix</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="panel.css?v=3">
+<link rel="stylesheet" href="panel.css?v=4">
 <style>
 html{scroll-behavior:smooth}
 body{background:var(--bg) radial-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px}
@@ -39,63 +39,63 @@ footer{padding-block:24px;color:var(--muted)}
 </head>
 <body>
 <main>
-<nav><b>Botrix</b><a href="#levels">الكورسات</a><a href="#game">العب</a><a href="#services">خدماتنا</a><a href="#order">احجز</a></nav>
+<nav><b>Botrix</b><a href="#levels">Courses</a><a href="#game">Play</a><a href="#services">Services</a><a href="#order">Book</a></nav>
 <section class="two">
- <div><h1 id="headline">من أول لمبة لحد أول روبوت</h1>
-  <p id="intro">بنعلّم الطلاب الهندسة بإيديهم من سن 9 سنين، وبننفذ المشاريع الهندسية من الفكرة لحد المجسم.</p>
-  <a class="btn" href="#order">احجز مكانك</a></div>
+ <div><h1 id="headline">From your first LED to your first robot</h1>
+  <p id="intro">We teach hands-on engineering to students from age 9, and build engineering projects from idea to model.</p>
+  <a class="btn" href="#order">Book your place</a></div>
  <div class="card stack" id="circuit" style="--p:.8">
-  <svg viewBox="0 0 300 210" role="img" aria-label="دايرة كهربية: بطارية ومفتاح ولمبة">
+  <svg viewBox="0 0 300 210" role="img" aria-label="Circuit with a battery, a switch and a bulb">
    <circle id="glow" cx="240" cy="110" r="55" fill="#ffc43d"/>
    <path class="wire" d="M40 90V40H110M180 40H240V80M240 140V180H40V120M22 90H58M31 120H49"/>
    <line id="arm" x1="110" y1="40" x2="180" y2="40"/><circle id="bulb" cx="240" cy="110" r="30"/>
    <path id="rays" stroke="#ffc43d" stroke-width="5" stroke-linecap="round" d="M286 110h10M272 78l8-8M272 142l8 8M208 78l-8-8M208 142l-8 8"/>
   </svg>
-  <button id="sw" type="button" aria-pressed="false">شغّل المفتاح</button>
-  <label class="stack">قوة الإضاءة<input id="power" type="range" min="10" max="100" value="80"></label>
+  <button id="sw" type="button" aria-pressed="false">Turn the switch on</button>
+  <label class="stack">Brightness<input id="power" type="range" min="10" max="100" value="80"></label>
  </div>
 </section>
-<section id="levels"><h2>الكورسات</h2><div class="grid" id="courses"></div></section>
-<section id="game"><h2>سوق الروبوت 🤖</h2>
+<section id="levels"><h2>Courses</h2><div class="grid" id="courses"></div></section>
+<section id="game"><h2>Drive the robot 🤖</h2>
  <div class="two">
-  <div id="board" aria-label="أرض اللعبة"></div>
-  <div class="stack"><p>حرّك الروبوت ولم الـ 3 لمبات 💡 بأقل عدد حركات. استخدم الأزرار أو أسهم الكيبورد.</p>
-   <div id="pad"><span></span><button type="button" data-d="0,-1" aria-label="فوق">↑</button><span></span><button type="button" data-d="-1,0" aria-label="شمال">←</button><button type="button" data-d="0,1" aria-label="تحت">↓</button><button type="button" data-d="1,0" aria-label="يمين">→</button></div>
-   <p id="score" role="status"></p><button id="again" class="ghost" type="button">العب من الأول</button></div>
+  <div id="board" aria-label="Game board"></div>
+  <div class="stack"><p>Move the robot and collect the 3 bulbs 💡 in as few moves as you can. Use the buttons or your keyboard arrows.</p>
+   <div id="pad"><span></span><button type="button" data-d="0,-1" aria-label="Up">↑</button><span></span><button type="button" data-d="-1,0" aria-label="Left">←</button><button type="button" data-d="0,1" aria-label="Down">↓</button><button type="button" data-d="1,0" aria-label="Right">→</button></div>
+   <p id="score" role="status"></p><button id="again" class="ghost" type="button">Play again</button></div>
  </div>
 </section>
-<section id="services"><h2>بننفذلك كمان</h2><div class="grid" id="servicesList"></div></section>
-<section id="order"><h2>احجز أو اطلب</h2>
+<section id="services"><h2>We can also build for you</h2><div class="grid" id="servicesList"></div></section>
+<section id="order"><h2>Book or order</h2>
  <form id="f" class="card">
-  <label class="stack">الاسم<input id="nm" required maxlength="80"></label>
-  <label class="stack">رقم التليفون (لو طالب صغير، رقم ولي الأمر)<input id="ph" type="tel" required maxlength="20"></label>
-  <label class="stack">محتاج إيه؟<select id="kind"></select></label>
-  <label class="stack">التفاصيل<textarea id="det" rows="4" maxlength="1000" placeholder="السن، المقاسات، ميعاد التسليم..."></textarea></label>
-  <button>ابعت الطلب</button><p id="st" role="status"></p>
+  <label class="stack">Name<input id="nm" required maxlength="80"></label>
+  <label class="stack">Phone number (for young students, a parent's number)<input id="ph" type="tel" required maxlength="20"></label>
+  <label class="stack">What do you need?<select id="kind"></select></label>
+  <label class="stack">Details<textarea id="det" rows="4" maxlength="1000" placeholder="Age, sizes, delivery date..."></textarea></label>
+  <button>Send request</button><p id="st" role="status"></p>
  </form>
 </section>
-<footer>Botrix <a id="fb" target="_blank" rel="noopener" hidden>صفحتنا على فيسبوك</a></footer>
+<footer>Botrix <a id="fb" target="_blank" rel="noopener" hidden>Our Facebook page</a></footer>
 </main>
-<a id="wa" class="btn" target="_blank" rel="noopener" hidden>كلمنا واتساب</a>
+<a id="wa" class="btn" target="_blank" rel="noopener" hidden>WhatsApp us</a>
 <script src="config.js"></script>
-<script src="common.js?v=3"></script>
+<script src="common.js?v=4"></script>
 <script>
-token=""; // صفحة العميل دايماً من غير تسجيل دخول
+token=""; // The client page never signs in
 // circuit
-$('sw').onclick=()=>{const on=$('circuit').classList.toggle('lit');$('sw').textContent=on?'اطفي المفتاح':'شغّل المفتاح';$('sw').setAttribute('aria-pressed',on)};
+$('sw').onclick=()=>{const on=$('circuit').classList.toggle('lit');$('sw').textContent=on?'Turn the switch off':'Turn the switch on';$('sw').setAttribute('aria-pressed',on)};
 $('power').oninput=e=>$('circuit').style.setProperty('--p',e.target.value/100);
 // content
-let items=[['course','Electronics','أساسيات الإلكترونيات ودواير على الـ breadboard.'],['course','Arduino','تكتب كود يشغّل اللمبات والمواتير ويقرا الحساسات.'],['course','UGV','تبني عربية روبوت وتتحكم فيها.'],['service','مشاريع هندسية','أي مشروع هندسي.'],['service','طباعة 3D','من ملفك أو فكرتك.'],['service','تصميم','على حسب مقاساتك.'],['service','قص خشب وأكريليك','على مقاسك.']].map(([type,title,details])=>({type,title,details,price:''}));
+let items=[['course','Electronics','Electronics basics and circuits on a breadboard.'],['course','Arduino','Write code that drives lights and motors and reads sensors.'],['course','UGV','Build a robot car and control it.'],['service','Engineering projects','Any engineering project.'],['service','3D printing','From your file or your idea.'],['service','Design','To your sizes.'],['service','Wood and acrylic cutting','Cut to your size.']].map(([type,title,details])=>({type,title,details,price:''}));
 function render(){
  const card=(x,n)=>el('article',{className:'card'},...(n?[el('span',{className:'num',textContent:n})]:[]),el('h3',{textContent:x.title}),el('p',{textContent:x.details}),el('p',{className:'price',textContent:x.price}),
-  el('button',{type:'button',textContent:n?'احجز':'اطلب',onclick:()=>{$('kind').value=(n?'حجز: ':'طلب: ')+x.title;$('order').scrollIntoView();$('nm').focus({preventScroll:true})}}));
+  el('button',{type:'button',textContent:n?'Book':'Order',onclick:()=>{$('kind').value=(n?'Book: ':'Order: ')+x.title;$('order').scrollIntoView();$('nm').focus({preventScroll:true})}}));
  const c=items.filter(x=>x.type==='course'),s=items.filter(x=>x.type==='service');
  $('courses').replaceChildren(...c.map((x,i)=>card(x,i+1)));
  $('servicesList').replaceChildren(...s.map(x=>card(x)));
- $('kind').replaceChildren(...c.map(x=>el('option',{textContent:'حجز: '+x.title})),...s.map(x=>el('option',{textContent:'طلب: '+x.title})),el('option',{textContent:'حاجة تانية'}));
+ $('kind').replaceChildren(...c.map(x=>el('option',{textContent:'Book: '+x.title})),...s.map(x=>el('option',{textContent:'Order: '+x.title})),el('option',{textContent:'Something else'}));
 }
 render();
-// لو upgrade.sql لسه ما اتشغلش بيفضل المحتوى الأساسي ظاهر
+// Default content stays if upgrade.sql has not run yet
 api('/rest/v1/items?select=*&active=is.true&order=sort,id').then(r=>{items=r;render()}).catch(()=>{});
 api('/rest/v1/settings?select=*').then(([s])=>{if(!s)return;$('headline').textContent=s.headline;$('intro').textContent=s.intro;
  if(s.facebook.startsWith('https://')){$('fb').href=s.facebook;$('fb').hidden=false}
@@ -104,7 +104,7 @@ api('/rest/v1/settings?select=*').then(([s])=>{if(!s)return;$('headline').textCo
 let pos,leds,moves;
 function draw(){
  $('board').replaceChildren(...Array.from({length:25},(_,i)=>el('div',{textContent:i===pos?'🤖':leds.has(i)?'💡':''})));
- $('score').textContent=leds.size?`حركات: ${moves} · فاضل: ${leds.size}`:`برافو! لمّيتهم في ${moves} حركة 🎉`;
+ $('score').textContent=leds.size?`Moves: ${moves} · Left: ${leds.size}`:`Well done! You got them in ${moves} moves 🎉`;
 }
 function reset(){pos=0;moves=0;leds=new Set();while(leds.size<3)leds.add(1+Math.floor(Math.random()*24));draw()}
 function move(dx,dy){const x=pos%5+dx,y=Math.floor(pos/5)+dy;if(!leds.size||x<0||x>4||y<0||y>4)return;pos=y*5+x;moves++;leds.delete(pos);draw()}
@@ -112,10 +112,10 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(...b.dataset
 $('game').addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();move(...d)}});
 $('again').onclick=reset;reset();
 // order
-$('f').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('st').textContent='جاري الإرسال...';
+$('f').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('st').textContent='Sending...';
  try{await api('/rest/v1/requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:$('nm').value,phone:$('ph').value,kind:$('kind').value,details:$('det').value})});
-  e.target.reset();$('st').textContent='طلبك وصل، هنكلمك قريب ✅';
- }catch(_){$('st').textContent='الطلب ما اتبعتش. جرّب تاني أو كلمنا على صفحة Botrix.'}
+  e.target.reset();$('st').textContent='We got your request. We will contact you soon ✅';
+ }catch(_){$('st').textContent='Your request was not sent. Try again or message the Botrix page.'}
  btn.disabled=false;
 };
 </script>
