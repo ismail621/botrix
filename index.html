@@ -1,119 +1,121 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botrix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="panel.css?v=3">
+<style>
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px}
+main{max-width:1000px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+nav b{font-size:1.6rem;font-weight:900;color:var(--accent);margin-inline-end:auto;direction:ltr}
+nav a{color:var(--fg);text-decoration:none}
+section{padding-block:36px}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);font-weight:900;line-height:1.35;margin:0 0 8px;background:linear-gradient(90deg,var(--accent),var(--led));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.9rem;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.grid .card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.grid button{margin-top:auto}
+.num{font-size:2.6rem;font-weight:900;color:var(--led);line-height:1}
+.price{color:var(--accent);font-weight:700}
+svg{width:100%;height:auto;max-height:230px}
+.wire{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round}
+#arm{stroke:var(--bad);stroke-width:6;stroke-linecap:round;transform-origin:110px 40px;transform:rotate(-28deg);transition:transform .25s}
+#glow,#rays{opacity:0}#bulb{fill:var(--card);stroke:var(--fg);stroke-width:4}
+.lit #arm{transform:none}.lit #bulb{fill:var(--led);fill-opacity:var(--p)}.lit #glow{opacity:calc(var(--p)*.4)}.lit #rays{opacity:var(--p)}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr;max-width:320px;width:100%;margin:auto}
+#board div{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:1.7rem}
+#pad{direction:ltr;display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+#pad button{font-size:1.3rem}
+#wa{position:fixed;bottom:16px;left:16px}
+footer{padding-block:24px;color:var(--muted)}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<title>Botrix</title>
-<meta name="claude:search" content="موقع Botrix لتعليم الإلكترونيات والأردوينو والـ UGV للطلاب من سن 9 سنين، مع تنفيذ مشاريع هندسية وطباعة 3D وتصميم وقص خشب. فيه دايرة تفاعلية وفورم بيجهز رسالة الطلب.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
-<style>
-/* layout: hero with a working circuit, 3 levels on one trace, services, order form */
-:root{--bg:#f3f6f5;--card:#fff;--fg:#10242b;--muted:#4f666d;--line:#cfdcda;--accent:#00707a;--on:#fff;--led:#ffb400;--rail:#d6453d;
---head:"Baloo Bhaijaan 2",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c171b;--card:#132329;--fg:#e8f1f0;--muted:#9db4b8;--line:#27404a;--accent:#3cc6cc;--on:#06181b;--rail:#f06a60;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c171b;--card:#132329;--fg:#e8f1f0;--muted:#9db4b8;--line:#27404a;--accent:#3cc6cc;--on:#06181b;--rail:#f06a60;color-scheme:dark}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--body);direction:rtl}
-.wrap{max-width:960px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--head);line-height:1.35;margin:0;text-wrap:balance}
-h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800}h2{font-size:1.8rem;margin-bottom:20px}h3{font-size:1.25rem}
-p{margin:0}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:14px}
-nav b{font:800 1.5rem var(--head);color:var(--accent);margin-inline-end:auto;direction:ltr}
-nav a{color:var(--fg);text-decoration:none}
-section{padding-block:40px;border-top:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-block:36px}
-.hero p{color:var(--muted);margin-block:12px 22px;font-size:1.1rem}
-.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:10px 22px;font:600 1rem var(--body);cursor:pointer;text-decoration:none}
-.circuit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;min-width:0}
-.circuit svg{width:100%;height:auto;max-height:220px}
-.wire{fill:none;stroke:var(--fg);stroke-width:4;stroke-linecap:round}
-#bulb{fill:var(--card);stroke:var(--fg);stroke-width:4}#arm{stroke:var(--rail);stroke-width:6;stroke-linecap:round;transform-origin:110px 40px;transform:rotate(-28deg);transition:transform .25s}
-#rays{stroke:var(--led);stroke-width:5;stroke-linecap:round;opacity:0}
-.lit #bulb{fill:var(--led)}.lit #arm{transform:none}.lit #rays{opacity:1}
-.levels{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.levels li{display:grid;grid-template-columns:52px 1fr;gap:16px;position:relative}
-.levels li:not(:last-child)::after{content:"";position:absolute;top:52px;bottom:-18px;right:24px;width:4px;background:var(--accent)}
-.n{width:52px;height:52px;border-radius:50%;border:4px solid var(--accent);box-sizing:border-box;display:grid;place-items:center;font:800 1.3rem var(--head)}
-.levels div:last-child{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.levels small{color:var(--muted);display:block}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.grid article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.grid p{color:var(--muted)}
-form{display:grid;gap:14px;max-width:560px}
-label{display:grid;gap:4px;font-weight:600}
-input,select,textarea{font:400 1rem var(--body);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
-:focus-visible{outline:3px solid var(--led);outline-offset:2px}
-#out{white-space:pre-wrap;background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:14px;margin-top:14px}
-footer{padding-block:24px;color:var(--muted);border-top:1px solid var(--line)}
-@media (max-width:680px){.hero,.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#arm{transition:none}}
-</style>
-<div class="wrap" dir="rtl" lang="ar">
-<nav><b>Botrix</b><a href="#levels">المستويات</a><a href="#services">خدماتنا</a><a href="#order">اطلب / احجز</a></nav>
-<header class="hero">
- <div><h1>من أول لمبة لحد أول روبوت</h1>
- <p>بنعلّم الطلاب الهندسة بإيديهم من سن 9 سنين، وبننفذ المشاريع الهندسية من الفكرة لحد المجسم.</p>
- <a class="btn" href="#order">احجز مكانك</a></div>
- <div class="circuit" id="circuit">
+<main>
+<nav><b>Botrix</b><a href="#levels">الكورسات</a><a href="#game">العب</a><a href="#services">خدماتنا</a><a href="#order">احجز</a></nav>
+<section class="two">
+ <div><h1 id="headline">من أول لمبة لحد أول روبوت</h1>
+  <p id="intro">بنعلّم الطلاب الهندسة بإيديهم من سن 9 سنين، وبننفذ المشاريع الهندسية من الفكرة لحد المجسم.</p>
+  <a class="btn" href="#order">احجز مكانك</a></div>
+ <div class="card stack" id="circuit" style="--p:.8">
   <svg viewBox="0 0 300 210" role="img" aria-label="دايرة كهربية: بطارية ومفتاح ولمبة">
-   <path class="wire" d="M40 90V40H110M180 40H240V80M240 140V180H40V120"/>
-   <path class="wire" d="M22 90H58M31 120H49"/>
-   <line id="arm" x1="110" y1="40" x2="180" y2="40"/>
-   <circle id="bulb" cx="240" cy="110" r="30"/>
-   <path id="rays" d="M286 110h10M272 78l8-8M272 142l8 8M208 78l-8-8M208 142l-8 8"/>
+   <circle id="glow" cx="240" cy="110" r="55" fill="#ffc43d"/>
+   <path class="wire" d="M40 90V40H110M180 40H240V80M240 140V180H40V120M22 90H58M31 120H49"/>
+   <line id="arm" x1="110" y1="40" x2="180" y2="40"/><circle id="bulb" cx="240" cy="110" r="30"/>
+   <path id="rays" stroke="#ffc43d" stroke-width="5" stroke-linecap="round" d="M286 110h10M272 78l8-8M272 142l8 8M208 78l-8-8M208 142l-8 8"/>
   </svg>
-  <button class="btn" id="sw" type="button" aria-pressed="false">شغّل المفتاح</button>
+  <button id="sw" type="button" aria-pressed="false">شغّل المفتاح</button>
+  <label class="stack">قوة الإضاءة<input id="power" type="range" min="10" max="100" value="80"></label>
  </div>
-</header>
-<section id="levels"><h2>3 مستويات ورا بعض</h2>
-<ol class="levels">
- <li><span class="n">1</span><div><h3>Electronics</h3><small>أساسيات الإلكترونيات</small><p>البطارية والمقاومة والـ LED والحساسات، وتوصيل دواير على الـ breadboard.</p></div></li>
- <li><span class="n">2</span><div><h3>Arduino</h3><small>البرمجة والتحكم</small><p>تكتب كود يشغّل اللمبات والمواتير ويقرا الحساسات.</p></div></li>
- <li><span class="n">3</span><div><h3>UGV</h3><small>المركبات الأرضية غير المأهولة</small><p>تبني عربية روبوت، تتحكم فيها، وتخليها تمشي لوحدها.</p></div></li>
-</ol></section>
-<section id="services"><h2>بننفذلك كمان</h2>
-<div class="grid">
- <article><h3>مشاريع هندسية</h3><p>لطلاب هندسة وغيرهم، أي مشروع هندسي.</p></article>
- <article><h3>طباعة 3D</h3><p>ابعت ملف المجسم أو الفكرة واحنا نطبعها.</p></article>
- <article><h3>تصميم</h3><p>بنرسم التصميم من الأول على حسب المقاسات اللي محتاجها.</p></article>
- <article><h3>قص خشب وأكريليك</h3><p>قطع على مقاسك لمشروعك أو لأي شغل تاني.</p></article>
-</div></section>
-<section id="order"><h2>اطلب أو احجز</h2>
-<form id="f">
- <label>الاسم<input id="nm" required maxlength="80"></label>
- <label>رقم التليفون (لو طالب صغير، رقم ولي الأمر)<input id="ph" type="tel" required maxlength="20"></label>
- <label>محتاج إيه؟<select id="kind"><option>حجز المستوى 1: Electronics</option><option>حجز المستوى 2: Arduino</option><option>حجز المستوى 3: UGV</option><option>مشروع هندسي</option><option>طباعة 3D</option><option>تصميم</option><option>قص خشب أو أكريليك</option></select></label>
- <label>التفاصيل<textarea id="det" maxlength="1000" rows="4" placeholder="السن، المقاسات، ميعاد التسليم..."></textarea></label>
- <button class="btn" type="submit">ابعت الطلب</button>
-</form>
-<div id="res" hidden><div id="out"></div><p id="st" role="status"></p></div>
 </section>
-<footer>Botrix · تابعنا على صفحة الفيسبوك <span id="fb"></span></footer>
-</div>
+<section id="levels"><h2>الكورسات</h2><div class="grid" id="courses"></div></section>
+<section id="game"><h2>سوق الروبوت 🤖</h2>
+ <div class="two">
+  <div id="board" aria-label="أرض اللعبة"></div>
+  <div class="stack"><p>حرّك الروبوت ولم الـ 3 لمبات 💡 بأقل عدد حركات. استخدم الأزرار أو أسهم الكيبورد.</p>
+   <div id="pad"><span></span><button type="button" data-d="0,-1" aria-label="فوق">↑</button><span></span><button type="button" data-d="-1,0" aria-label="شمال">←</button><button type="button" data-d="0,1" aria-label="تحت">↓</button><button type="button" data-d="1,0" aria-label="يمين">→</button></div>
+   <p id="score" role="status"></p><button id="again" class="ghost" type="button">العب من الأول</button></div>
+ </div>
+</section>
+<section id="services"><h2>بننفذلك كمان</h2><div class="grid" id="servicesList"></div></section>
+<section id="order"><h2>احجز أو اطلب</h2>
+ <form id="f" class="card">
+  <label class="stack">الاسم<input id="nm" required maxlength="80"></label>
+  <label class="stack">رقم التليفون (لو طالب صغير، رقم ولي الأمر)<input id="ph" type="tel" required maxlength="20"></label>
+  <label class="stack">محتاج إيه؟<select id="kind"></select></label>
+  <label class="stack">التفاصيل<textarea id="det" rows="4" maxlength="1000" placeholder="السن، المقاسات، ميعاد التسليم..."></textarea></label>
+  <button>ابعت الطلب</button><p id="st" role="status"></p>
+ </form>
+</section>
+<footer>Botrix <a id="fb" target="_blank" rel="noopener" hidden>صفحتنا على فيسبوك</a></footer>
+</main>
+<a id="wa" class="btn" target="_blank" rel="noopener" hidden>كلمنا واتساب</a>
 <script src="config.js"></script>
+<script src="common.js?v=3"></script>
 <script>
-// حط لينك صفحتك هنا بين علامتين التنصيص
-const FB_LINK = "";
-const $=id=>document.getElementById(id);
-if(FB_LINK){const a=document.createElement('a');a.href=FB_LINK;a.target='_blank';a.rel='noopener';a.textContent='Botrix';a.style.color='var(--accent)';$('fb').append(a)}
+token=""; // صفحة العميل دايماً من غير تسجيل دخول
+// circuit
 $('sw').onclick=()=>{const on=$('circuit').classList.toggle('lit');$('sw').textContent=on?'اطفي المفتاح':'شغّل المفتاح';$('sw').setAttribute('aria-pressed',on)};
-$('f').onsubmit=async e=>{e.preventDefault();
- const d={name:$('nm').value,phone:$('ph').value,kind:$('kind').value,details:$('det').value};
- const btn=e.submitter;btn.disabled=true;$('res').hidden=false;$('out').hidden=true;$('st').textContent='جاري الإرسال...';
- try{
-  if(!SUPABASE_URL||!SUPABASE_KEY)throw 0;
-  const r=await fetch(SUPABASE_URL+'/rest/v1/requests',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});
-  if(!r.ok)throw 0;
-  $('st').textContent='طلبك وصل، هنكلمك قريب.';e.target.reset();
- }catch(_){
-  $('out').hidden=false;$('out').textContent=`أهلاً Botrix\nالاسم: ${d.name}\nالتليفون: ${d.phone}\nالطلب: ${d.kind}\nالتفاصيل: ${d.details}`;
-  $('st').textContent='الطلب ما اتبعتش. انسخ الرسالة دي وابعتها لصفحة Botrix على ماسنجر.';
- }
+$('power').oninput=e=>$('circuit').style.setProperty('--p',e.target.value/100);
+// content
+let items=[['course','Electronics','أساسيات الإلكترونيات ودواير على الـ breadboard.'],['course','Arduino','تكتب كود يشغّل اللمبات والمواتير ويقرا الحساسات.'],['course','UGV','تبني عربية روبوت وتتحكم فيها.'],['service','مشاريع هندسية','أي مشروع هندسي.'],['service','طباعة 3D','من ملفك أو فكرتك.'],['service','تصميم','على حسب مقاساتك.'],['service','قص خشب وأكريليك','على مقاسك.']].map(([type,title,details])=>({type,title,details,price:''}));
+function render(){
+ const card=(x,n)=>el('article',{className:'card'},...(n?[el('span',{className:'num',textContent:n})]:[]),el('h3',{textContent:x.title}),el('p',{textContent:x.details}),el('p',{className:'price',textContent:x.price}),
+  el('button',{type:'button',textContent:n?'احجز':'اطلب',onclick:()=>{$('kind').value=(n?'حجز: ':'طلب: ')+x.title;$('order').scrollIntoView();$('nm').focus({preventScroll:true})}}));
+ const c=items.filter(x=>x.type==='course'),s=items.filter(x=>x.type==='service');
+ $('courses').replaceChildren(...c.map((x,i)=>card(x,i+1)));
+ $('servicesList').replaceChildren(...s.map(x=>card(x)));
+ $('kind').replaceChildren(...c.map(x=>el('option',{textContent:'حجز: '+x.title})),...s.map(x=>el('option',{textContent:'طلب: '+x.title})),el('option',{textContent:'حاجة تانية'}));
+}
+render();
+// لو upgrade.sql لسه ما اتشغلش بيفضل المحتوى الأساسي ظاهر
+api('/rest/v1/items?select=*&active=is.true&order=sort,id').then(r=>{items=r;render()}).catch(()=>{});
+api('/rest/v1/settings?select=*').then(([s])=>{if(!s)return;$('headline').textContent=s.headline;$('intro').textContent=s.intro;
+ if(s.facebook.startsWith('https://')){$('fb').href=s.facebook;$('fb').hidden=false}
+ if(s.whatsapp){$('wa').href='https://wa.me/'+s.whatsapp;$('wa').hidden=false}}).catch(()=>{});
+// game
+let pos,leds,moves;
+function draw(){
+ $('board').replaceChildren(...Array.from({length:25},(_,i)=>el('div',{textContent:i===pos?'🤖':leds.has(i)?'💡':''})));
+ $('score').textContent=leds.size?`حركات: ${moves} · فاضل: ${leds.size}`:`برافو! لمّيتهم في ${moves} حركة 🎉`;
+}
+function reset(){pos=0;moves=0;leds=new Set();while(leds.size<3)leds.add(1+Math.floor(Math.random()*24));draw()}
+function move(dx,dy){const x=pos%5+dx,y=Math.floor(pos/5)+dy;if(!leds.size||x<0||x>4||y<0||y>4)return;pos=y*5+x;moves++;leds.delete(pos);draw()}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(...b.dataset.d.split(',').map(Number)));
+$('game').addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();move(...d)}});
+$('again').onclick=reset;reset();
+// order
+$('f').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('st').textContent='جاري الإرسال...';
+ try{await api('/rest/v1/requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({name:$('nm').value,phone:$('ph').value,kind:$('kind').value,details:$('det').value})});
+  e.target.reset();$('st').textContent='طلبك وصل، هنكلمك قريب ✅';
+ }catch(_){$('st').textContent='الطلب ما اتبعتش. جرّب تاني أو كلمنا على صفحة Botrix.'}
  btn.disabled=false;
 };
 </script>

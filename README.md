@@ -4,6 +4,8 @@
 |---|---|
 | index.html | موقع العملاء |
 | admin.html | صفحة الـ Admins (الطلبات) |
+| manager.html | لوحة المدير (كورسات، خدمات، Admins، بيانات الموقع) |
+| upgrade.sql | يتشغّل بعد setup.sql |
 | config.js | بيانات Supabase (الـ URL والـ publishable key بس) |
 | setup.sql | تجهيز قاعدة البيانات، يتشغّل مرة واحدة في Supabase |
 

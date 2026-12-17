@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Botrix Manager</title>
+<link rel="stylesheet" href="panel.css?v=3">
+</head>
+<body>
+<main>
+<h1>لوحة المدير</h1>
+<form id="login">
+ <input id="em" type="email" placeholder="الإيميل" autocomplete="username" required>
+ <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
+ <button>دخول</button>
+</form>
+<p id="msg" role="status"></p>
+<div id="app" class="stack" hidden>
+<div class="row"><button type="button" data-tab="requests">الطلبات</button><button type="button" data-tab="course">الكورسات</button><button type="button" data-tab="service">الخدمات</button><button type="button" data-tab="admins">الـ Admins</button><button type="button" data-tab="settings">بيانات الموقع</button><button id="out" class="ghost" type="button">خروج</button></div>
+<div id="box" class="stack"></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="common.js?v=3"></script>
+<script>
+let started,tab='requests';
+const reqBox=el('div',{className:'stack'});
+const send=(path,method,body)=>api(path,{method,body:body&&JSON.stringify(body)});
+const run=async(fn,ok='اتحفظ.')=>{try{await fn();await show(tab);say(ok)}catch(e){say(String(e.body).includes('no_user')?'مفيش حساب بالإيميل ده. اعمله الأول من Supabase.':String(e.body).includes('self')?'مينفعش تعدّل صلاحية حسابك.':'ما اتحفظش. راجع البيانات.')}};
+const field=(label,input)=>el('label',{className:'stack'},label,input);
+
+function itemForm(x,type){
+ const i={title:el('input',{value:x.title||'',required:true,maxLength:50}),details:el('textarea',{value:x.details||'',maxLength:500,rows:2}),
+  price:el('input',{value:x.price||'',maxLength:40,placeholder:'اختياري'}),sort:el('input',{type:'number',value:x.sort??0}),active:el('input',{type:'checkbox',checked:x.active??true})};
+ const bar=el('div',{className:'row'},el('button',{textContent:x.id?'احفظ':'ضيف'}));
+ if(x.id)bar.append(el('button',{type:'button',className:'danger',textContent:'شيل',onclick:()=>confirm('تشيل "'+x.title+'"؟')&&run(()=>send('/rest/v1/items?id=eq.'+x.id,'DELETE'),'اتشال.')}));
+ return el('form',{className:'card',onsubmit:e=>{e.preventDefault();
+   const body={type,title:i.title.value.trim(),details:i.details.value,price:i.price.value,sort:+i.sort.value||0,active:i.active.checked};
+   run(()=>x.id?send('/rest/v1/items?id=eq.'+x.id,'PATCH',body):send('/rest/v1/items','POST',body))}},
+  field('الاسم',i.title),field('الوصف',i.details),field('السعر',i.price),field('الترتيب',i.sort),el('label',{className:'row'},i.active,'ظاهر في الموقع'),bar);
+}
+async function items(type){
+ const rows=await api('/rest/v1/items?select=*&order=sort,id&type=eq.'+type);
+ return [el('h2',{textContent:type==='course'?'ضيف كورس':'ضيف خدمة'}),itemForm({},type),el('h2',{textContent:type==='course'?'الكورسات':'الخدمات'}),...rows.map(x=>itemForm(x,type))];
+}
+async function admins(){
+ const rows=await api('/rest/v1/rpc/list_admins',{method:'POST',body:'{}'});
+ const em=el('input',{type:'email',required:true,placeholder:'name@botrix.admin.com'}),role=el('select',{},el('option',{value:'admin',textContent:'Admin'}),el('option',{value:'manager',textContent:'Manager'}));
+ const set=(p_email,p_role)=>run(()=>send('/rest/v1/rpc/set_admin','POST',{p_email,p_role}));
+ return [el('p',{textContent:'الحساب نفسه (إيميل وكلمة سر) بيتعمل من Supabase ← Authentication ← Add user، وهنا بتديله الصلاحية أو تشيلها.'}),
+  el('form',{className:'card',onsubmit:e=>{e.preventDefault();set(em.value,role.value)}},em,role,el('button',{textContent:'ادّي الصلاحية'})),
+  ...rows.map(a=>el('article',{className:'card row'},el('span',{textContent:a.email+' · '+a.role}),el('button',{className:'danger',textContent:'شيل',onclick:()=>confirm('تشيل صلاحية '+a.email+'؟')&&set(a.email,'none')})))];
+}
+async function settings(){
+ const [s]=await api('/rest/v1/settings?select=*');
+ const i={headline:el('input',{value:s.headline,maxLength:80}),intro:el('textarea',{value:s.intro,maxLength:300,rows:3}),
+  facebook:el('input',{value:s.facebook,type:'url',placeholder:'https://facebook.com/...'}),whatsapp:el('input',{value:s.whatsapp,inputMode:'numeric',pattern:'[0-9]{0,15}',placeholder:'201xxxxxxxxx'})};
+ return [el('form',{className:'card',onsubmit:e=>{e.preventDefault();run(()=>send('/rest/v1/settings?id=eq.1','PATCH',Object.fromEntries(Object.entries(i).map(([k,v])=>[k,v.value.trim()]))))}},
+  field('العنوان الرئيسي',i.headline),field('الوصف',i.intro),field('لينك صفحة الفيسبوك',i.facebook),field('رقم الواتساب (بكود الدولة من غير +)',i.whatsapp),el('button',{textContent:'احفظ'}))];
+}
+async function show(t){
+ tab=t;say('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab===t?'':'ghost');
+ $('box').hidden=t==='requests';reqBox.hidden=t!=='requests';
+ if(t==='requests')return;
+ try{const nodes=await(t==='admins'?admins():t==='settings'?settings():items(t));if(tab===t)$('box').replaceChildren(...nodes)}
+ catch(e){e.status===401?logout('الجلسة خلصت، ادخل تاني.'):say('مش قادر أجيب البيانات.')}
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+auth(()=>api('/rest/v1/rpc/is_manager',{method:'POST',body:'{}'}),'الحساب ده مش مدير.',()=>{if(!started){started=true;$('box').after(reqBox);requestsView(reqBox,true)}show(tab)});
+</script>
+</body>
+</html>
